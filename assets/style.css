@@ -1,0 +1,520 @@
+/* ============================================================
+   דיו על נייר — מערכת העיצוב של המגזין
+   נייר לבן, דיו שחור, חמרה אדומה, מרקר צהוב.
+   הטיפוגרפיה היא העיצוב.
+   ============================================================ */
+
+:root {
+  --paper: #FFFFFF;
+  --paper-2: #FAF9F7;
+  --ink: #111111;
+  --ink-soft: #555555;
+  --ink-faint: #999999;
+  --hairline: #E3E0DA;
+  --clay: #C6402E;
+  --marker: #FFE86B;
+
+  --serif: 'Frank Ruhl Libre', 'David Libre', serif;
+  --sans: 'Heebo', 'Arial Hebrew', sans-serif;
+
+  --measure: 34rem;
+  --body-size: 1.25rem;
+}
+
+/* ---------- בסיס ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { overflow-x: clip; }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--body-size);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--marker); color: var(--ink); }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- כותרת עיתון (מסטהד) ---------- */
+
+.masthead {
+  text-align: center;
+  padding-block: 1.4rem;
+  margin-block-start: 1.5rem;
+  border-block: 1px solid var(--ink);
+}
+
+.masthead a {
+  text-decoration: none;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.28em;
+  margin-inline-end: -0.28em; /* פיצוי על הריווח אחרי האות האחרונה */
+  color: var(--ink);
+}
+
+.masthead--compact {
+  margin-block-start: 0;
+  padding-block: 0.85rem;
+  border-block-start: 0;
+}
+
+.masthead--compact a {
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  margin-inline-end: -0.22em;
+  color: var(--ink-soft);
+}
+
+.masthead a:hover { color: var(--clay); }
+
+/* ---------- קיקר, מספרי גיליון ---------- */
+
+.kicker {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  margin-inline-end: -0.16em;
+  color: var(--clay);
+  margin: 0 0 1.2rem;
+}
+
+.kicker .issue-no { font-weight: 400; color: var(--ink-faint); }
+
+/* ---------- האות הענקית — אלמנט החתימה ---------- */
+
+.letter-stage {
+  position: relative;
+  text-align: center;
+}
+
+.giant {
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 0.1em;
+  inset-inline-start: -0.14em;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(13rem, 55vw, 24rem);
+  line-height: 0.85;
+  color: rgba(198, 64, 46, 0.07);
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@supports ((-webkit-text-stroke: 1px black) or (text-stroke: 1px black)) {
+  .giant {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--clay);
+  }
+}
+
+.letter-stage > :not(.giant) { position: relative; z-index: 1; }
+
+/* ---------- שער: הגיליון האחרון ---------- */
+
+.hero {
+  padding-block: 5.5rem 3.5rem;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  line-height: 1.18;
+  margin: 0 auto;
+  max-width: 17ch;
+}
+
+.hero h1 a { text-decoration: none; }
+.hero h1 a:hover { color: var(--clay); }
+
+.standfirst {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+  margin: 1.6rem auto 0;
+}
+
+.meta {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  margin: 2rem 0 0;
+}
+
+.meta a {
+  color: var(--clay);
+  font-weight: 700;
+  text-decoration: none;
+  border-block-end: 1px solid currentColor;
+  padding-block-end: 0.1em;
+}
+
+.meta a:hover { color: var(--ink); }
+
+/* ---------- ארכיון: תוכן העניינים ---------- */
+
+.archive {
+  padding-block: 2rem 4rem;
+}
+
+.archive-title {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  margin-inline-end: -0.16em;
+  color: var(--ink);
+  text-align: center;
+  border-block-start: 1px solid var(--ink);
+  padding-block-start: 2.2rem;
+  margin: 0 0 1rem;
+}
+
+.book {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--clay);
+  margin: 2.6rem 0 0.4rem;
+}
+
+.toc-row {
+  display: grid;
+  grid-template-columns: 2.6rem 8.5rem 1fr;
+  gap: 0.4rem 1.25rem;
+  align-items: baseline;
+  padding-block: 0.95rem;
+  border-block-end: 1px solid var(--hairline);
+  text-decoration: none;
+}
+
+.toc-num {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--clay);
+}
+
+.toc-parasha {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.toc-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.toc-row:hover .toc-title,
+.toc-row:hover .toc-parasha { color: var(--clay); }
+
+.toc-row[aria-current="page"] {
+  background: var(--paper-2);
+  border-inline-start: 3px solid var(--clay);
+  padding-inline-start: 1rem;
+  margin-inline-start: -1.2rem;
+}
+
+@media (max-width: 40rem) {
+  .toc-row { grid-template-columns: 2.2rem 1fr; }
+  .toc-title { grid-column: 2; }
+}
+
+/* ---------- עמוד גיליון: כותרת המאמר ---------- */
+
+.issue-header {
+  padding-block: 4.5rem 2.5rem;
+}
+
+.issue-header h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  line-height: 1.18;
+  margin: 0 auto;
+  max-width: 17ch;
+}
+
+.issue-header .standfirst { font-size: 1.25rem; }
+
+.issue-header .meta { margin-block-start: 1.6rem; }
+
+/* ---------- גוף המאמר ---------- */
+
+.article-body {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-block: 1.5rem 2rem;
+}
+
+.article-body p {
+  margin: 0 0 1.7em;
+}
+
+.article-body > p:first-of-type::first-letter {
+  font-family: var(--serif);
+  font-weight: 900;
+  color: var(--clay);
+  float: right;
+  float: inline-start;
+  font-size: 3.6em;
+  line-height: 0.78;
+  padding-inline-end: 0.12em;
+  padding-block-start: 0.06em;
+}
+
+.article-body h2 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--clay);
+  margin: 3.2em 0 1.1em;
+}
+
+.article-body h2:first-child { margin-block-start: 0.5em; }
+
+.article-body strong { font-weight: 700; }
+
+/* המרקר החי — נצבע מימין לשמאל בגלילה */
+
+mark {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(var(--marker), var(--marker));
+  background-repeat: no-repeat;
+  background-size: 100% 88%;
+  background-position: 100% 60%;
+  padding: 0.04em 0.12em;
+  margin-inline: -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+html.js mark {
+  background-size: 0% 88%;
+  transition: background-size 1.1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.15s;
+}
+
+html.js mark.lit { background-size: 100% 88%; }
+
+/* ציטוט מובלט */
+
+blockquote.pull {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  text-align: center;
+  margin: 3rem auto;
+  padding-block-start: 1.6rem;
+  max-width: 28rem;
+  position: relative;
+}
+
+blockquote.pull::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  width: 5.5rem;
+  border-block-start: 4px solid var(--ink);
+}
+
+[dir="rtl"] blockquote.pull::before { translate: 50% 0; }
+
+/* קופסת סיפור */
+
+aside.story {
+  background: var(--paper-2);
+  border-block: 1px solid var(--hairline);
+  padding: 1.8rem 1.8rem 0.4rem;
+  margin: 2.8rem 0;
+  font-size: 0.94em;
+}
+
+aside.story > :first-child { margin-block-start: 0; }
+
+aside.story p { margin-block-end: 1.4em; }
+
+/* פסקת סיום */
+
+p.closing {
+  font-weight: 500;
+  border-block-start: 1px solid var(--hairline);
+  padding-block-start: 1.7em;
+  margin-block-start: 2.6em;
+}
+
+p.closing::after {
+  content: ' ◆';
+  color: var(--clay);
+  font-size: 0.75em;
+}
+
+/* ---------- נגן השיעור ---------- */
+
+.player {
+  max-width: var(--measure);
+  margin: 0 auto 3rem;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
+
+.player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- ניווט קודם/הבא ---------- */
+
+.issue-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--measure);
+  margin: 0 auto 4rem;
+  border-block-start: 1px solid var(--ink);
+  padding-block-start: 1.2rem;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.issue-nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.issue-nav a:hover { color: var(--clay); }
+
+.issue-nav .nav-next { margin-inline-start: auto; }
+
+/* ---------- פס התקדמות קריאה ---------- */
+
+.progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  height: 3px;
+  width: 0;
+  background: var(--clay);
+  z-index: 20;
+}
+
+/* ---------- סרגל צף ---------- */
+
+.toolbar {
+  position: fixed;
+  inset-block-end: 1.1rem;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: stretch;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  font-family: var(--sans);
+  z-index: 15;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.8rem);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+[dir="rtl"] .toolbar { translate: 50% 0; }
+
+.toolbar.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.toolbar a,
+.toolbar button {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-inline-end: 1px solid var(--hairline);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--ink);
+  padding: 0.6rem 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.toolbar > :last-child { border-inline-end: 0; }
+
+.toolbar a:hover,
+.toolbar button:hover { color: var(--clay); background: var(--paper-2); }
+
+.toolbar [data-fs] { font-family: var(--serif); font-weight: 700; }
+
+/* ---------- כותרת תחתונה ---------- */
+
+.site-footer {
+  text-align: center;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  border-block-start: 1px solid var(--ink);
+  padding-block: 1.6rem 2.4rem;
+  margin-block-start: 2rem;
+}
+
+/* עמוד גיליון: מרווח לסרגל הצף מעל הפוטר */
+.has-toolbar .site-footer { padding-block-end: 5rem; }
+
+/* ---------- תנועה מופחתת ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html.js mark {
+    background-size: 100% 88%;
+    transition: none;
+  }
+  .toolbar { transition: none; }
+  html { scroll-behavior: auto; }
+}
