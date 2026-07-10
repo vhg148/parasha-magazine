@@ -1,0 +1,29 @@
+{
+  "siteName": "שיעורי הרב אליהו · פרשת השבוע",
+  "issues": [
+    {"slug": "bereshit", "parasha": "בראשית", "book": "בראשית", "order": 1, "title": "לא טוב היות האדם לבדו: מדוע זוגיות היא התרופה לסכנה הגדולה מכולן", "standfirst": "", "source": "pdf:בראשית/_לא טוב היות האדם לבדו__ מדוע זוגיות היא התרופה לסכנה הגדולה מכולן (4) 2.pdf"},
+    {"slug": "noach", "parasha": "נח", "book": "בראשית", "order": 2, "title": "", "standfirst": "", "source": "pdf:בראשית/פרשת נח (שם קובץ מקודד URL — לאתר עם glob נח*)"},
+    {"slug": "lech-lecha", "parasha": "לך לך", "book": "בראשית", "order": 3, "title": "כיצד הירידה הגדולה ביותר היא בעצם העלייה אל תוך עצמך", "standfirst": "", "source": "pdf:בראשית/לך לך_ כיצד הירידה הגדולה ביותר היא בעצם העלייה אל תוך עצמך - גרסה סופית 3.pdf"},
+    {"slug": "toldot", "parasha": "תולדות", "book": "בראשית", "order": 6, "title": "האמת שמאחורי השקר: למה יצחק רצה לברך את עשיו", "standfirst": "", "source": "pdf:בראשית/האמת שמאחורי השקר_ למה יצחק רצה לברך את עשיו (3) 2.pdf"},
+    {"slug": "vayishlach", "parasha": "וישלח", "book": "בראשית", "order": 8, "title": "", "standfirst": "", "source": "pdf:בראשית/פרשת וישלח מבוסס שיעור של הרב אליהו כהן שליט״א  (5) 2.pdf"},
+    {"slug": "vayeshev", "parasha": "וישב", "book": "בראשית", "order": 9, "title": "", "standfirst": "", "source": "pdf:בראשית/פרשת וישב - גרסה מלאה וסופית 2.pdf"},
+    {"slug": "miketz", "parasha": "מקץ", "book": "בראשית", "order": 10, "title": "", "standfirst": "", "source": "pdf:בראשית/2פרשת מקץ - סופי ומתוקן 2.pdf"},
+    {"slug": "unknown-a", "parasha": "?", "book": "?", "order": 0, "title": "כוחה של תודה, סוד השאיפה ומה שביניהם", "standfirst": "", "source": "pdf:בראשית/כוחה של תודה, סוד השאיפה ומה שביניהם  2.pdf"},
+    {"slug": "unknown-b", "parasha": "?", "book": "?", "order": 0, "title": "לשמור את הראש מעל המים", "standfirst": "", "source": "pdf:בראשית/לשמור את הראש מעל המים - עלון שבתt1 2.pdf"},
+    {"slug": "bo", "parasha": "בא", "book": "שמות", "order": 15, "title": "בוא בעל הברכות", "standfirst": "", "source": "pdf:בראשית/בוא בעל הברכות (שם קובץ מקודד URL — לאתר עם glob)"},
+    {"slug": "vayikra", "parasha": "ויקרא", "book": "ויקרא", "order": 24, "title": "אורות של תוהו בכלים של תיקון: סוד הענווה והגעגוע שמביאים את הגאולה", "standfirst": "", "source": "html:vikra3_print.html"},
+    {"slug": "shemini", "parasha": "שמיני", "book": "ויקרא", "order": 26, "title": "לחיות את החיים שלך", "standfirst": "", "source": "html:shemini_print.html"},
+    {"slug": "tazria-metzora", "parasha": "תזריע־מצורע", "book": "ויקרא", "order": 27, "title": "אחרון בבריאה, ראשון במעלה: סוד השבירה של הטבע האנושי", "standfirst": "", "source": "html:tazria_metzora_print.html"},
+    {"slug": "acharei-mot-kedoshim", "parasha": "אחרי מות־קדושים", "book": "ויקרא", "order": 29, "title": "אלוקים בתוך השגרה", "standfirst": "", "source": "html:acharei_mot_kedoshim_print.html"},
+    {"slug": "emor", "parasha": "אמור", "book": "ויקרא", "order": 31, "title": "לצאת מהמשמר", "standfirst": "", "source": "html:emor_print.html"},
+    {"slug": "bamidbar", "parasha": "במדבר", "book": "במדבר", "order": 34, "title": "לספור את היהודי במדבר", "standfirst": "", "source": "html:לספור את היהודי במדבר - עלון שבת.html"},
+    {"slug": "shavuot", "parasha": "שבועות", "book": "מועדים", "order": 35, "title": "סוד ההמתנה: המסע ממצרים אל מתן תורה", "standfirst": "", "source": "html:סוד ההמתנה - עלון שבת.html"},
+    {"slug": "behaalotcha", "parasha": "בהעלותך", "book": "במדבר", "order": 36, "title": "מאחורי הקלעים של ההשגחה", "standfirst": "", "source": "html:מאחורי-הקלעים-של-ההשגחה.html"},
+    {"slug": "shelach", "parasha": "שלח לך", "book": "במדבר", "order": 37, "title": "הסיפור שמאחורי הסיפור", "standfirst": "", "source": "html:עלון_שלח_לך_הסיפור_שמאחורי_הסיפור.html"},
+    {"slug": "korach", "parasha": "קורח", "book": "במדבר", "order": 38, "title": "להסכים לא להבין", "standfirst": "", "source": "html:עלון פרשת קורח - להסכים לא להבין.html"},
+    {"slug": "chukat", "parasha": "חוקת", "book": "במדבר", "order": 39, "title": "להביט אל הנחש", "standfirst": "", "source": "html:עלון_להביט_אל_הנחש_חוקת.html"},
+    {"slug": "balak", "parasha": "בלק", "book": "במדבר", "order": 40, "title": "סוד השפע, השמחה והחיים בהווה", "standfirst": "", "source": "html:עלון-בלק-סוד-השפע.html"},
+    {"slug": "pinchas", "parasha": "פנחס", "book": "במדבר", "order": 41, "title": "כוחו של כישלון", "standfirst": "", "source": "html:עלון-פנחס-כוחו-של-כישלון.html"},
+    {"slug": "matot-masei", "parasha": "מטות־מסעי", "book": "במדבר", "order": 42, "title": "מסע חיינו: החנייה בידי שמיים – המסע בידיים שלנו", "standfirst": "", "source": "html:עלון מטות מסעי - מסע חיינו.html", "latest": true}
+  ]
+}
