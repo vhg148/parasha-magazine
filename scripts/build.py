@@ -44,10 +44,11 @@ for idx, i in enumerate(issues):
     open(f"issues/{i['slug']}/index.html", 'w', encoding='utf-8').write(page)
 
 latest = next(i for i in issues if i.get('latest'))
-books = ['בראשית','שמות','ויקרא','במדבר','דברים','מועדים']
+# הארכיון מסודר מהסוף להתחלה: הגיליון החדש ביותר למעלה. מועדים נשאר מקובץ בתחתית.
+books = ['דברים','במדבר','ויקרא','שמות','בראשית','מועדים']
 arch = []
 for b in books:
-    group = [i for i in issues if i['book'] == b]
+    group = [i for i in issues if i['book'] == b][::-1]
     if not group: continue
     arch.append(f'<h3 class="book">{b}</h3>')
     for i in group:
